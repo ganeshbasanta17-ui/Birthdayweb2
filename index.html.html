@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday my smoll kittuwaa babyyyyy muaaaah 😘</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- CORE STYLES & PASTEL THEME MATCHING 1000109066.jpg --- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    overflow-x:hidden;
+    color:#5a4a50;
+    background: radial-gradient(circle, #fff0f5 0%, #ffcbd7 100%);
+    transition: background 0.5s ease;
+}
+
+/* --- MINI CUSTOM CHIBI AVATAR CHARACTER POP-UP STYLES --- */
+.cute-mascot-container {
+    position: fixed;
+    bottom: 85px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.cute-mascot {
+    width: 65px;
+    height: 75px;
+    position: relative;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: MascotFloat 3s ease-in-out infinite;
+    user-select: none;
+    filter: drop-shadow(0 6px 12px rgba(230, 92, 123, 0.25));
+}
+.chibi-head {
+    width: 48px;
+    height: 48px;
+    background: #ffdbb5;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    z-index: 2;
+}
+.chibi-hair {
+    background: #2a2426;
+    position: absolute;
+    z-index: 4;
+}
+.chibi-hair.top {
+    width: 52px;
+    height: 28px;
+    border-radius: 25px 25px 0 0;
+    top: 8px;
+    left: 6px;
+}
+.chibi-hair.left-curtain {
+    width: 26px;
+    height: 32px;
+    border-radius: 0 0 5px 20px;
+    top: 18px;
+    left: 6px;
+    transform: rotate(5deg);
+}
+.chibi-hair.right-curtain {
+    width: 26px;
+    height: 32px;
+    border-radius: 0 0 20px 5px;
+    top: 18px;
+    right: 8px;
+    transform: rotate(-5deg);
+}
+.chibi-glasses {
+    position: absolute;
+    top: 26px;
+    left: 4px;
+    width: 56px;
+    height: 22px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.glass-rim {
+    width: 24px;
+    height: 22px;
+    border: 2px solid #4a3e41;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+}
+.glass-bridge {
+    width: 8px;
+    height: 2px;
+    background: #4a3e41;
+    margin-top: 10px;
+}
+.chibi-face-details {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+.chibi-eye {
+    width: 4px;
+    height: 4px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 28px;
+}
+.chibi-eye.left { left: 16px; }
+.chibi-eye.right { right: 16px; }
+.chibi-smile {
+    width: 10px;
+    height: 5px;
+    border-bottom: 2px solid #b3596b;
+    border-radius: 0 0 10px 10px;
+    position: absolute;
+    top: 36px;
+    left: 19px;
+}
+.chibi-shirt {
+    width: 36px;
+    height: 22px;
+    background: #8c636d;
+    border-radius: 10px 10px 0 0;
+    position: absolute;
+    bottom: 0;
+    left: 14px;
+    z-index: 1;
+}
+.cute-speech-bubble {
+    position: absolute;
+    bottom: 85px;
+    right: 0;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e65c7b;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(230, 92, 123, 0.15);
+    border: 1px solid rgba(255, 141, 161, 0.3);
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+    transform-origin: bottom right;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.cute-mascot-container:hover .cute-speech-bubble,
+.cute-mascot-container.active .cute-speech-bubble {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+@keyframes MascotFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* --- PREMIUM MULTI-PAGE LAYOUT --- */
+.story-page {
+    display: none;
+    min-height: 100vh;
+    padding: 100px 5% 120px 5%;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.story-page.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- GLOBAL NAVIGATION PROGRESS BAR --- */
+.global-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 141, 161, 0.4);
+    box-shadow: 0 2px 15px rgba(255, 141, 161, 0.15);
+}
+.journey-progress-container {
+    width: 45%;
+    background: rgba(255, 255, 255, 0.6);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 141, 161, 0.2);
+}
+.journey-progress-bar {
+    width: 10%;
+    height: 100%;
+    background: #e65c7b;
+    transition: width 0.5s ease;
+}
+.progress-percentage-text {
+    color: #e65c7b;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* --- BOTTOM PERSISTENT CONTROLS --- */
+.navigation-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 141, 161, 0.3);
+}
+.nav-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(230, 92, 123, 0.3);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    color: #e65c7b;
+    font-size: 0.9rem;
+}
+.nav-btn:hover:not(:disabled) {
+    background: #fff0f3;
+    transform: translateY(-2px);
+}
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+.nav-btn.primary-action {
+    background: #e65c7b;
+    color: white;
+    border: none;
+}
+.nav-btn.primary-action:hover {
+    background: #cd4b67;
+    box-shadow: 0 4px 12px rgba(230, 92, 123, 0.3);
+}
+
+/* --- ROMANTIC PASTEL GLASS PANELS --- */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(255, 141, 161, 0.15);
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- MAP WORKBOOK PANELS --- */
+#page1_welcome { background: radial-gradient(circle, #fff5f7 0%, #ffcbd7 100%); overflow: hidden; padding: 0; }
+#page2_story { background: linear-gradient(135deg, #fff3f6, #ffe5ec); }
+#page3_gallery { background: linear-gradient(135deg, #ffffff, #fff0f3); }
+#page4_letter { background: linear-gradient(135deg, #fffafb, #ffe5ec); }
+#page5_quiz { background: linear-gradient(135deg, #fff5f7, #ffcbd7); }
+#page6_doors { background: linear-gradient(135deg, #fff0f3, #ffe5ec); }
+#page7_secret { background: linear-gradient(135deg, #ffffff, #ffcbd7); }
+#page8_video { background: #fffcfd; }
+#page9_celebration { background: radial-gradient(circle, #ffffff 0%, #ffe5ec 100%); }
+#page10_forever { background: linear-gradient(135deg, #ffe5ec, #ffffff); }
+
+.section-title {
+    text-align:center;
+    font-size:2.2rem;
+    color: #e65c7b;
+    margin-bottom:35px;
+    font-weight: 700;
+}
+
+/* --- TWO DOORS SYSTEM MECHANICS --- */
+.doors-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px auto;
+    max-width: 600px;
+    flex-wrap: wrap;
+}
+.door-card {
+    background: white;
+    border: 2px solid rgba(255, 141, 161, 0.4);
+    border-radius: 16px;
+    width: 220px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 141, 161, 0.1);
+    transition: all 0.3s ease;
+}
+.door-card:hover {
+    transform: translateY(-8px);
+    border-color: #e65c7b;
+    box-shadow: 0 12px 25px rgba(230, 92, 123, 0.2);
+}
+.door-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.door-card:hover .door-icon {
+    transform: scale(1.1);
+}
+.door-card h3 {
+    color: #e65c7b;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+.door-card p {
+    font-size: 0.85rem;
+    color: #776a70;
+}
+
+/* --- PASSWORD FIELD AND VAULT LAYOUT --- */
+.password-vault-box {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff5f7;
+    border: 1px solid rgba(255, 141, 161, 0.3);
+}
+.scramble-input {
+    width: 100%;
+    max-width: 260px;
+    padding: 12px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 141, 161, 0.6);
+    text-align: center;
+    font-size: 1.1rem;
+    outline: none;
+    margin-bottom: 15px;
+}
+.scramble-input:focus { border-color: #e65c7b; }
+.forgot-pass-link {
+    color: #cd4b67;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* --- VAULT HIDDEN GALLERY --- */
+.vault-gallery {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+.vault-img-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.vault-img-wrapper img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- EXACT IMAGE 1000109079.jpg TWIN SIDE-BY-SIDE BALLOONS LAYOUT --- */
+.welcome-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.welcome-center-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+    z-index: 5;
+    animation: fadeInCenter 1.2s ease-out;
+}
+.welcome-title-happy {
+    font-family: 'Caveat', cursive;
+    font-size: 4rem;
+    color: #cd4b67;
+    margin-bottom: -5px;
+}
+.welcome-title-main {
+    font-family: 'Caveat', cursive;
+    font-size: 6.5rem;
+    color: #cd4b67;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+.welcome-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #e5ba45; /* True shimmering gold color overlay */
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(229, 186, 69, 0.4);
+    transition: 0.3s ease;
+}
+.welcome-btn:hover {
+    background: #caa023;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(229, 186, 69, 0.6);
+}
+
+/* Mirrored asset clusters binding structural blocks */
+.side-balloon-cluster {
+    position: absolute;
+    width: 280px;
+    height: 100vh;
+    bottom: 0;
+    pointer-events: none;
+}
+.side-balloon-cluster.left-side { left: 0; }
+.side-balloon-cluster.right-side { right: 0; }
+
+.b-balloon {
+    position: absolute;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.06);
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+.b-balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+}
+.b-balloon::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 22px;
+    height: 12px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+}
+
+/* Color palettes directly aligned with banner values (Gold, White, Glossy Pink) */
+.bal-gold { background: radial-gradient(circle at 35% 35%, #ffeb8d, #d4af37); }
+.bal-gold::after { border-bottom: 7px solid #d4af37; }
+.bal-white { background: radial-gradient(circle at 35% 35%, #ffffff, #e1d6d8); }
+.bal-white::after { border-bottom: 7px solid #e1d6d8; }
+.bal-pink { background: radial-gradient(circle at 35% 35%, #ffb3c8, #e65c7b); }
+.bal-pink::after { border-bottom: 7px solid #e65c7b; }
+
+/* Left cluster stacking placement setup */
+#l_bal1 { width: 115px; height: 145px; top: 10%; left: -20px; animation-delay: 0s; }
+#l_bal2 { width: 105px; height: 135px; top: 22%; left: 60px; animation-delay: 0.5s; z-index: 3; }
+#l_bal3 { width: 110px; height: 140px; top: 40%; left: -10px; animation-delay: 1s; }
+#l_bal4 { width: 100px; height: 130px; top: 58%; left: 70px; animation-delay: 0.2s; z-index: 3; }
+#l_bal5 { width: 115px; height: 145px; top: 72%; left: -30px; animation-delay: 1.5s; }
+
+/* Right cluster stacking placement setup */
+#r_bal1 { width: 115px; height: 145px; top: 12%; right: -20px; animation-delay: 0.3s; }
+#r_bal2 { width: 105px; height: 135px; top: 25%; right: 60px; animation-delay: 0.8s; z-index: 3; }
+#r_bal3 { width: 110px; height: 140px; top: 44%; right: -10px; animation-delay: 1.2s; }
+#r_bal4 { width: 100px; height: 130px; top: 60%; right: 70px; animation-delay: 0.5s; z-index: 3; }
+#r_bal5 { width: 115px; height: 145px; top: 75%; right: -30px; animation-delay: 1.7s; }
+
+.w-confetti {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    opacity: 0.5;
+    z-index: 1;
+    animation: confettiDrop 6s linear infinite;
+}
+
+@keyframes fadeInCenter {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes confettiDrop {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+.w-ribbon-gold {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #e5ba45;
+    opacity: 0.6;
+    animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.typewriter { border-right: 3px solid #e65c7b; overflow: hidden; color: #e65c7b; font-weight: 600; min-height: 24px; }
+
+/* --- GENERAL UTILITIES --- */
+.message-box { background: white; padding: 35px; border-radius: 20px; border: 1px solid rgba(255, 141, 161, 0.3); line-height: 1.8; color: #5a4a50; box-shadow: 0 10px 25px rgba(255, 141, 161, 0.1); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; }
+.card { background: white; padding: 25px; border-radius: 20px; text-align: center; border: 1px solid rgba(255, 141, 161, 0.25); box-shadow: 0 5px 15px rgba(255, 141, 161, 0.08); transition: 0.3s ease; color: #5a4a50; }
+.card h3 { color: #e65c7b; margin-bottom: 12px; font-weight: 600; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(230, 92, 123, 0.15); }
+
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; width:100%; }
+.gallery-wrapper { position: relative; overflow: hidden; border-radius: 15px; border: 1px solid rgba(255, 141, 161, 0.3); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.gallery img { width:100%; height:250px; object-fit:cover; display: block; transition:.4s; }
+.gallery-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255, 255, 255, 0.9); display: flex; justify-content: center; align-items: center; padding: 20px; text-align: center; color: #e65c7b; font-weight: 600; opacity: 0; transition: opacity 0.3s ease; font-size: 0.95rem; }
+.gallery-wrapper:hover .gallery-overlay { opacity: 1; }
+.gallery-wrapper:hover img { transform: scale(1.05); }
+
+/* --- BACKGROUND HEARTS --- */
+.hearts { position:fixed; width:100%; height:100%; top:0; left:0; pointer-events:none; overflow:hidden; z-index:1; }
+.heart { position:absolute; bottom:-50px; font-size:20px; animation:floatHeart linear infinite; }
+@keyframes floatHeart { from { transform:translateY(0); opacity:0.8; } to { transform:translateY(-120vh); opacity:0; } }
+
+#countdownScreen { position: fixed; top:0; left:0; width:100%; height:100vh; background-color:#ffffff; display:flex; justify-content:center; align-items:center; z-index:9999; }
+#countNumber { font-size:6rem; color:#e65c7b; font-family:sans-serif; font-weight: bold; }
+
+/* Option Selection elements */
+.option-btn { background: white; border: 1px solid rgba(255, 141, 161, 0.4); padding: 15px 20px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.2s ease; text-align: left; color: #5a4a50; line-height: 1.4; }
+.option-btn:hover { background: #fff5f7; border-color: #e65c7b; transform: translateX(4px); }
+.option-btn.correct { background: #2ed573 !important; color: white !important; border-color: #26af5f !important; }
+.option-btn.wrong { background: #ff4757 !important; color: white !important; border-color: #d63031 !important; animation: shakeEffect 0.4s ease; }
+@keyframes shakeEffect { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.btn { display: block; padding: 12px 30px; background: #e65c7b; color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: 0.3s; margin: 0 auto; }
+.btn:hover { background: #cd4b67; transform: translateY(-2px); }
+
+/* --- ADAPTIVE VERTICAL PLAYER STYLING --- */
+.video-wrapper { 
+    width: 100%; 
+    max-width: 500px; 
+    margin: 0 auto; 
+    border-radius: 16px; 
+    overflow: hidden; 
+    background: transparent; 
+}
+video { 
+    width: 100%; 
+    height: auto; 
+    max-height: 70vh; 
+    display: block; 
+    object-fit: contain; 
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(255, 141, 161, 0.25);
+}
+.surprise-card-msg { display:none; margin-top:30px; background: white; padding:30px; border-radius:16px; color: #5a4a50; text-align: center; border: 1px solid rgba(255, 141, 161, 0.5); box-shadow: 0 8px 20px rgba(255, 141, 161, 0.15); }
+
+/* Phone Responsiveness */
+@media(max-width:768px){
+    .welcome-container { padding: 40px 10px; height: auto; min-height: 100vh; flex-direction: column; justify-content: center; }
+    .side-balloon-cluster { display: none; } /* Clear vertical stack collisions on narrow phone aspect screens */
+    .welcome-title-main { font-size: 4rem; }
+    .story-page { padding: 90px 4% 100px 4%; }
+    .section-title { font-size: 1.6rem; margin-bottom: 25px; }
+    .glass-panel { padding: 20px; }
+    .doors-grid { gap: 20px; }
+    .door-card { width: 100%; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div id="countdownScreen"><h1 id="countNumber">3</h1></div>
+<div class="hearts" id="hearts"></div>
+
+<div class="cute-mascot-container" id="cuteMascotBox">
+    <div class="cute-speech-bubble" id="mascotSpeech">Tap me, Smol Baby! 💕</div>
+    <div class="cute-mascot" onclick="triggerMascotPhrase()">
+        <div class="chibi-hair top"></div>
+        <div class="chibi-hair left-curtain"></div>
+        <div class="chibi-hair right-curtain"></div>
+        <div class="chibi-head">
+            <div class="chibi-face-details">
+                <div class="chibi-eye left"></div>
+                <div class="chibi-eye right"></div>
+                <div class="chibi-smile"></div>
+            </div>
+        </div>
+        <div class="chibi-glasses">
+            <div class="glass-rim"></div>
+            <div class="glass-bridge"></div>
+            <div class="glass-rim"></div>
+        </div>
+        <div class="chibi-shirt"></div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<div class="global-header">
+    <button onclick="toggleMusic()" class="nav-btn" style="padding: 5px 12px; font-size: 0.8rem;">🎵 Audio On/Off</button>
+    <div class="journey-progress-container"><div class="journey-progress-bar" id="journeyProgress"></div></div>
+    <div class="progress-percentage-text" id="progressText">10% Completed</div>
+</div>
+
+<div class="story-page active" id="page1_welcome">
+    <div class="welcome-container">
+        <div class="side-balloon-cluster left-side">
+            <div class="b-balloon bal-white" id="l_bal1"></div>
+            <div class="b-balloon bal-gold" id="l_bal2"></div>
+            <div class="b-balloon bal-pink" id="l_bal3"></div>
+            <div class="b-balloon bal-white" id="l_bal4"></div>
+            <div class="b-balloon bal-gold" id="l_bal5"></div>
+            <span class="w-ribbon-gold" style="top:18%; left:40px;">~</span>
+            <span class="w-ribbon-gold" style="top:52%; left:20px;">S</span>
+            <span class="w-ribbon-gold" style="top:80%; left:50px;">~</span>
+        </div>
+
+        <div class="welcome-center-content">
+            <h4 class="welcome-title-happy">Happy</h4>
+            <h1 class="welcome-title-main">Birthday baby!</h1>
+            <p class="typewriter" id="typing"></p>
+            <br><br>
+            <button onclick="navigateToPage(2)" class="welcome-btn">Start the Journey ❤️</button>
+        </div>
+
+        <div class="side-balloon-cluster right-side">
+            <div class="b-balloon bal-gold" id="r_bal1"></div>
+            <div class="b-balloon bal-white" id="r_bal2"></div>
+            <div class="b-balloon bal-pink" id="r_bal3"></div>
+            <div class="b-balloon bal-gold" id="r_bal4"></div>
+            <div class="b-balloon bal-white" id="r_bal5"></div>
+            <span class="w-ribbon-gold" style="top:20%; right:45px;">S</span>
+            <span class="w-ribbon-gold" style="top:48%; right:25px;">~</span>
+            <span class="w-ribbon-gold" style="top:78%; right:55px;">~</span>
+        </div>
+    </div>
+</div>
+
+<div class="story-page" id="page2_story">
+    <h2 class="section-title">Why I Love you so much ❤️</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>😊 Your Smile</h3>
+            <p>Your smile is timeless and incredibly beautiful. Every time I see it, it makes my day better.</p>
+        </div>
+        <div class="card">
+            <h3>🥰 Your Personality</h3>
+            <p>You're a kind and loving girl, and I love you just the way you love me. Sometimes you can be a little dumb, but you're even more smart, cute, and special to me. You'll always be my smart little baby. ❤️</p>
+        </div>
+        <div class="card">
+            <h3>😂 You Make Me Laugh</h3>
+            <p>Sometimes you do the funniest and silliest things, and every time you do, I fall in love with you a little more. 💕</p>
+        </div>
+        <div class="card">
+            <h3>🤗 Your Care</h3>
+            <p>You're my little baby, but you always care for me like a baby too. No matter how bad the situation is, you're always by my side, and that means the world to me. 💕</p>
+        </div>
+        <div class="card">
+            <h3>🌈 Our Memories</h3>
+            <p>I've enjoyed every good and bad moment with you. I feel so happy whenever I'm with you. I don't know how all of this happened from meeting in a game to coming this far together. I never imagined that I would love someone this much. Our journey has been so special to me, and I'm grateful for every moment we've shared. The rest is a surprise, so I'll write it later. ❤️</p>
+        </div>
+    </div>
+</div>
+
+<div class="story-page" id="page3_gallery">
+    <h2 class="section-title">Our Memories 📸</h2>
+    <div class="gallery">
+        <div class="gallery-wrapper"><img src="images/first.jpeg" alt="Memory 1"><div class="gallery-overlay">Our First Glimpse Inside Metro Life ✨</div></div>
+        <div class="gallery-wrapper"><img src="images/date.jpeg" alt="Memory 2"><div class="gallery-overlay">Every Virtual Date Feels So Real 💖</div></div>
+        <div class="gallery-wrapper"><img src="images/hug.jpeg" alt="Memory 3"><div class="gallery-overlay">Holding You Tight In Spirit Always 🤗</div></div>
+        <div class="gallery-wrapper"><img src="images/rest.jpeg" alt="Memory 4"><div class="gallery-overlay">Moments We Shared Quietly Together 🌸</div></div>
+        <div class="gallery-wrapper"><img src="images/mess.jpeg" alt="Memory 5"><div class="gallery-overlay">Silly Late Night Chats & Laughs 😂</div></div>
+        <div class="gallery-wrapper"><img src="images/mes1.jpeg" alt="Memory 6"><div class="gallery-overlay">The Milestones We Crossed Safely 🎖️</div></div>
+        <div class="gallery-wrapper"><img src="images/mess2.jpeg" alt="Memory 7"><div class="gallery-overlay">Our Continuous Daily Bond Updates 💕</div></div>
+        <div class="gallery-wrapper"><img src="images/tatto.jpeg" alt="Memory 8"><div class="gallery-overlay">Special Snapshot 8 📸</div></div>
+        <div class="gallery-wrapper"><img src="images/flower.jpeg" alt="Memory 9"><div class="gallery-overlay">Special Snapshot 9 🌟</div></div>
+        <div class="gallery-wrapper"><img src="images/images.jpeg" alt="Memory 10"><div class="gallery-overlay">Forever to Go! ♾️❤️</div></div>
+    </div>
+</div>
+
+<div class="story-page" id="page4_letter">
+    <h2 class="section-title">A Message For You 💌</h2>
+    <div class="message-box glass-panel" style="max-width:700px;">
+        <p style="font-size:1.1rem; line-height:2; font-style:italic;">
+            Hey Kittu Babyy,<br><br>
+            I wanted to create something truly magical and dynamic for you because you deserve nothing less on your birthday.
+​I had my eye surgery recently, so I’m sorry I couldn't write a really long message for you but every single word in this comes straight from my heart.
+​First of all, I feel so lucky that you came into my life. I’m really glad that I have you. I truly love you, and with all my love, I created this website for you. I don’t know how it turned out or if you’ll like it, but I genuinely hope you do because I made it specially for you.
+​Second, I’ll try my best for us to celebrate your 20th birthday together. Just imagine it me coming over and us celebrating together. OMG, I’m already getting butterflies in my stomach hehe.
+​Anyways, I hope you like your gift. Keep exploring because there’s still a lot more waiting for you!
+Alright baby, i love you forever ❤️
+        </p>
+    </div>
+</div>
+
+<div class="story-page" id="page5_quiz">
+    <h2 class="section-title">Reflections of Our Journey 💖</h2>
+    <div class="quiz-box glass-panel">
+        <div id="quizContainer">
+            <div class="quiz-question" id="questionField">Loading Reflections...</div>
+            <div class="quiz-options" id="optionsBox"></div>
+        </div>
+        <div style="margin-top: 25px; border-top: 1px dashed rgba(230,92,123,0.3); padding-top: 20px;">
+            <p style="font-size: 0.85rem; color:#776a70; margin-bottom: 10px;">Want to look at the message pathways directly?</p>
+            <button onclick="navigateToPage(6)" class="nav-btn" style="font-size:0.85rem; padding: 6px 16px;">Skip Quiz &amp; Proceed →</button>
+        </div>
+    </div>
+</div>
+
+<div class="story-page" id="page6_doors">
+    <h2 class="section-title">Choose Your Pathway 🚪</h2>
+    <div class="glass-panel" style="max-width: 700px; text-align: center;">
+        <p style="color: #666; margin-bottom: 25px;">You've arrived at the crossroads of our journey. Choose which door to explore next.</p>
+        
+        <div class="doors-grid">
+            <div class="door-card" onclick="navigateToPage(7)">
+                <span class="door-icon">🚪</span>
+                <h3>Door 1</h3>
+                <p>Continue straight down our memory lane and read the vault letter.</p>
+            </div>
+            
+            <div class="door-card" onclick="togglePasswordVault()">
+                <span class="door-icon">🔐</span>
+                <h3>Door 2</h3>
+                <p>Unlock the optional hidden gallery chamber. (Requires Key Code)</p>
+            </div>
+        </div>
+
+        <div id="passwordVaultPanel" class="password-vault-box" style="display: none;">
+            <h4 style="color:#e65c7b; margin-bottom:10px;">Enter Vault Password</h4>
+            <input type="password" id="vaultPasswordField" class="scramble-input" placeholder="Type secret password...">
+            <br>
+            <button onclick="verifyVaultPassword()" class="btn" style="padding: 8px 25px; font-size:0.9rem; inline-size: auto;">Unlock Vault</button>
+            <br>
+            <span class="forgot-pass-link" onclick="triggerForgotPasswordWhatsApp()">Forgot Password?</span>
+            
+            <div id="secretPhotosChamber" style="display: none; margin-top: 25px;">
+                <h3 style="color:#2ed573; font-size:1.1rem; margin-bottom:15px;">✓ Chamber Unlocked Perfectly! 🥰</h3>
+                <div class="vault-gallery">
+                    <div class="vault-img-wrapper"><img src="images/abs.jpeg" alt="Vault Pic 1"></div>
+                    <div class="vault-img-wrapper"><img src="images/shirt.jpeg" alt="Vault Pic 2"></div>
+                    <div class="vault-img-wrapper"><img src="images/arms.jpeg" alt="Vault Pic 3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="story-page" id="page7_secret">
+    <h2 class="section-title">Secret ❤️</h2>
+    <p style="text-align:center; margin-bottom: 20px;">Click the heavy pulsing heart below to reveal the vault details</p>
+    <h1 style="text-align:center;cursor:pointer; font-size: 5rem; animation: popScale 1s infinite;" onclick="document.getElementById('secret').style.display='block'; launchConfetti();">❤️</h1>
+    <div id="secret" style="display:none;text-align:center;margin-top:30px;" class="glass-panel">
+        <h3>You found my secret message 🥰</h3>
+        <p style="margin-top:15px;"> Hey baby, so how did you like my website so far? I really hope you liked it. ❤️
+
+I made this especially for you with lots of love and effort. I know it may not be perfect, but every little thing in it has a piece of my feelings for you.
+
+Take your time exploring it, and later tell me what you think, okay? I’ll be waiting to hear your reaction. Your smile and happiness mean a lot to me.
+
+I hope this small gift makes your day a little more special. ❤️ </p>
+    </div>
+</div>
+
+<div class="story-page" id="page8_video">
+    <h2 class="section-title">your small gift 🎬</h2>
+    <div class="video-wrapper">
+        <video id="surprisePlayer" controls autoplay muted playsinline preload="auto">
+            <source src="suprise.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div class="story-page" id="page9_celebration">
+    <h2 class="section-title">A Little Surprise 🎁</h2>
+    <button onclick="showSurprise()" class="btn" style="font-size:1.1rem;">Click For Instant Joy! 🎁</button>
+    <div class="surprise-card-msg" id="surpriseMessage" style="display:none; margin-top:40px;">
+        <h2 style="color:#e65c7b; margin-bottom:15px;">Happy Birthday my Baby 🎂❤️</h2>
+        <p style="line-height:1.8; color:#5a4a50;">
+            Thank you for coming into my life and making every single day brighter. You are my safe place, my happiness, and my favorite person. I hope your birthday is filled with endless joy, true laughter, and unforgettable moments.
+        </p>
+        <h3 style="margin-top:20px; color:#e65c7b;">— Basanta ❤️</h3>
+    </div>
+</div>
+
+<div class="story-page" id="page10_forever">
+    <h2 class="section-title">Thank you for being the most special part of my life ❤️</h2>
+    <div class="glass-panel" style="text-align:center;">
+        <h3 style="color:#e65c7b; margin-bottom: 15px;">My Forever Valentine Epistle 💌</h3>
+        <p style="margin-top:15px; line-height: 1.8;">
+            Navigating this story with you is my life's greatest highlight. Let's make this memory stay with us forever.
+        </p>
+        <br><br>
+        <button onclick="restartJourney()" class="btn">🔄 Replay Our Journey</button>
+    </div>
+</div>
+
+<div class="navigation-footer">
+    <button class="nav-btn" id="prevBtn" onclick="navigatePage(-1)">← Previous</button>
+    <button class="nav-btn" id="homeBtn" onclick="navigateToPage(1)">🏠 Home</button>
+    <button class="nav-btn primary-action" id="nextBtn" onclick="navigatePage(1)">Next →</button>
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 10;
+
+/* --- MASCOT INTERACTION CONFIG --- */
+const mascotPhrases = [
+    "You're doing great, Smol Baby! 💕",
+    "Dumpu found a secret! 🌸",
+    "Muaaaah! 😘",
+    " Thats my good girl",
+    "You're my precious treasure🥰",
+    "Keep moving forward, smart baby! 👑"
+];
+
+function triggerMascotPhrase() {
+    const speech = document.getElementById("mascotSpeech");
+    const container = document.getElementById("cuteMascotBox");
+    const randomPhrase = mascotPhrases[Math.floor(Math.random() * mascotPhrases.length)];
+    
+    speech.textContent = randomPhrase;
+    container.classList.add("active");
+    
+    setTimeout(() => {
+        container.classList.remove("active");
+    }, 3000);
+}
+
+/* --- NAV MECHANICS ENGINE --- */
+function navigateToPage(pageNumber) {
+    document.querySelectorAll('.story-page').forEach(page => page.classList.remove('active'));
+    
+    currentPage = pageNumber;
+    const activePage = document.getElementById(`page${currentPage}_${getPageIdSuffix(currentPage)}`);
+    if(activePage) activePage.classList.add('active');
+    
+    window.scrollTo(0, 0);
+    
+    const mascot = document.getElementById("cuteMascotBox");
+    if (mascot) {
+        mascot.style.opacity = (currentPage === 8) ? "0" : "1";
+        mascot.style.pointerEvents = (currentPage === 8) ? "none" : "auto";
+    }
+
+    const player = document.getElementById('surprisePlayer');
+    if (currentPage === 8) {
+        bgMusic.pause();
+        if(player) {
+            player.load(); 
+            player.play().catch(e => console.log("Autoplay context setup handled safely."));
+        }
+    } else {
+        if(player) { player.pause(); }
+    }
+    
+    updateNavigationInterface();
+    localStorage.setItem('birthdayJourneySavedProgress', currentPage);
+}
+
+function getPageIdSuffix(num) {
+    const suffixes = {1:'welcome', 2:'story', 3:'gallery', 4:'letter', 5:'quiz', 6:'doors', 7:'secret', 8:'video', 9:'celebration', 10:'forever'};
+    return suffixes[num];
+}
+
+function navigatePage(direction) {
+    let target = currentPage + direction;
+    if(target >= 1 && target <= totalPages) {
+        navigateToPage(target);
+    }
+}
+
+function updateNavigationInterface() {
+    document.getElementById('prevBtn').disabled = (currentPage === 1);
+    document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+    
+    const percentage = Math.round((currentPage / totalPages) * 100);
+    document.getElementById('journeyProgress').style.width = percentage + "%";
+    document.getElementById('progressText').textContent = `${percentage}% Completed`;
+}
+
+function restartJourney() {
+    currentQIndex = 0;
+    document.getElementById("surpriseMessage").style.display = "none";
+    document.getElementById("passwordVaultPanel").style.display = "none";
+    document.getElementById("secretPhotosChamber").style.display = "none";
+    document.getElementById("vaultPasswordField").value = "";
+    initQuizEngine();
+    navigateToPage(1);
+}
+
+/* --- SPLASH TIMER LAYER --- */
+let timeLeft = 3;
+const countdownNumber = document.getElementById('countNumber');
+const countdownScreen = document.getElementById('countdownScreen');
+const bgMusic = document.getElementById('bgMusic');
+
+const countdownTimer = setInterval(() => {
+    timeLeft--;
+    if (timeLeft > 0) {
+        if (countdownNumber) countdownNumber.textContent = timeLeft;
+    } else {
+        clearInterval(countdownTimer);
+        if (countdownScreen) countdownScreen.style.display = 'none';
+        bgMusic.play().catch(() => console.log("Audio focus tracking handled."));
+        
+        const saved = localStorage.getItem('birthdayJourneySavedProgress');
+        if(saved && parseInt(saved) <= totalPages) { navigateToPage(parseInt(saved)); } else { updateNavigationInterface(); }
+        initQuizEngine();
+    }
+}, 1000);
+
+function toggleMusic() {
+    if (bgMusic.paused) { bgMusic.play(); } else { bgMusic.pause(); }
+}
+
+/* Typewriter Text */
+const text = "Hey Kittu Babyy ❤️, I made something special just for you...";
+let i = 0;
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,70);
+    }
+}
+window.addEventListener('DOMContentLoaded', typeWriter);
+
+/* Front Page Confetti Engine */
+function createWelcomeConfetti() {
+    const welcomePage = document.getElementById('page1_welcome');
+    const colors = ['#e65c7b', '#d4af37', '#ffffff', '#ffcbd7'];
+    
+    for (let index = 0; index < 45; index++) {
+        const particle = document.createElement('div');
+        particle.classList.add('w-confetti');
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = Math.random() * -20 + 'px';
+        particle.style.transform = `scale(${Math.random() * 0.6 + 0.5})`;
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+        welcomePage.appendChild(particle);
+    }
+}
+window.addEventListener('DOMContentLoaded', createWelcomeConfetti);
+
+/* Floating Background Hearts */
+const heartsContainer = document.getElementById("hearts");
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "%";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },10000);
+}
+setInterval(createHeart,500);
+
+function showSurprise(){
+    document.getElementById("surpriseMessage").style.display = "block";
+    launchConfetti();
+}
+
+function launchConfetti(){
+    for(let i=0;i<100;i++){
+        const confetti = document.createElement("div");
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random()*100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.width = "10px";
+        confetti.style.height = "10px";
+        confetti.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        confetti.style.zIndex = "9999";
+        confetti.style.borderRadius = "50%";
+        document.body.appendChild(confetti);
+        const duration = 2000 + Math.random()*2000;
+        confetti.animate([
+            { transform: "translateY(0px) rotate(0deg)" },
+            { transform: `translateY(100vh) rotate(720deg)` }
+        ], { duration:duration });
+        setTimeout(()=>{ confetti.remove(); },duration);
+    }
+}
+
+// --- EXACT 5 PERSONALIZED ROBLOX & NICKNAME QUESTIONS DATA ---
+const quizQuestionsArr = [
+    { q: "Where did we first cross paths and unlock our Roblox story connection?", o: ["Roblox Metro Life", "Brookhaven RP", "Adopt Me!", "Blox Fruits"], a: 0 },
+    { q: "What setup style best fits our competitive late night team-ups inside the digital platform?", o: ["Cooperative town map navigation", "Tycoon farming speeds", "Obby speedruns", "Survival battle arenas"], a: 0 },
+    { q: "When I call you my sweet little 'Kittu', what type of energy does it instantly bring into our chats?", o: ["Pure sweet comfort and love", "Super serious focus", "Silly casual chat response", "Gaming competitive style"], a: 0 },
+    { q: "Who is the true cute little 'Smol Baby' in this relationship matrix forever?", o: ["You entirely! ❤️", "Me clearly", "Neither of us", "Completely unassigned"], a: 0 },
+    { q: "When you get all goofy and act like my silly little 'Dumpu', what happens?", o: ["I fall in love with you even more! 🥰", "I close the app window", "I get slightly annoyed", "I completely ignore it"], a: 0 }
+];
+
+let currentQIndex = 0;
+
+function initQuizEngine() {
+    if(currentQIndex >= quizQuestionsArr.length) {
+        document.getElementById('quizContainer').innerHTML = "<h3 style='color:#e65c7b; margin-bottom:15px;'>Milestones Remembered Perfectly! 🎉</h3><p>Click Next to continue our story route channels.</p>";
+        return;
+    }
+    const targetQ = quizQuestionsArr[currentQIndex];
+    document.getElementById('questionField').textContent = `${currentQIndex + 1}. ${targetQ.q}`;
+    const box = document.getElementById('optionsBox');
+    box.innerHTML = "";
+    
+    targetQ.o.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.classList.add('option-btn');
+        btn.textContent = opt;
+        btn.onclick = () => checkQuizChoice(btn, idx, targetQ.a);
+        box.appendChild(btn);
+    });
+}
+
+function checkQuizChoice(btn, idx, validIdx) {
+    const options = document.querySelectorAll('.option-btn');
+    options.forEach(b => b.disabled = true);
+    
+    if(idx === validIdx) {
+        btn.classList.add('correct');
+        launchConfetti();
+        setTimeout(() => { currentQIndex++; initQuizEngine(); }, 1200);
+    } else {
+        btn.classList.add('wrong');
+        options[validIdx].classList.add('correct');
+        setTimeout(() => { initQuizEngine(); }, 1600);
+    }
+}
+
+// --- TWO DOORS SYSTEM INTERACTIVE LOGIC ---
+function togglePasswordVault() {
+    const panel = document.getElementById("passwordVaultPanel");
+    panel.style.display = (panel.style.display === "none") ? "block" : "none";
+}
+
+function verifyVaultPassword() {
+    const enteredPass = document.getElementById("vaultPasswordField").value.trim();
+    if(enteredPass.toLowerCase() === "kittu2026") {
+        launchConfetti();
+        document.getElementById("secretPhotosChamber").style.display = "block";
+    } else {
+        alert("The secret combinations don't align baby! Try again or click forgot password ❤️");
+    }
+}
+
+function triggerForgotPasswordWhatsApp() {
+    const myNumber = "919395868085"; 
+    const secretText = encodeURIComponent("Hey Basanta! I am trying to open Door 2 in our birthday vault, but I forgot the secret password. Please give me the code! 🔑❤️");
+    const whatsappUrl = `https://wa.me/${myNumber}?text=${secretText}`;
+    window.open(whatsappUrl, '_blank');
+}
+
+document.getElementById('surprisePlayer').onended = () => {
+    bgMusic.play().catch(() => {});
+    navigateToPage(9);
+};
+</script>
+</body>
+</html>
